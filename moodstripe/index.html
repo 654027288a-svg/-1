@@ -1047,6 +1047,68 @@ body #settingsOverlay .songRow button:disabled,body #dialog .songRow button:disa
 #tilt svg{margin:4svh 0 0}
 #portraitNote{display:none}
 @media(orientation:portrait) and (max-width:700px){#portraitNote{display:block;margin:8px auto 0;padding:7px 12px;border-radius:12px;background:#211039e8;color:#fff2c8;font-size:12px;text-align:center}#entryUI{margin-top:12px!important}#entryUI .cinema{width:100%}#entryUI .loginrow{gap:12px}}
+
+/* R08 landscape display: safe-area edge-to-edge play stage, no reserved side gutters. */
+@media (orientation:landscape) and (max-height:590px){
+ body:has(#play:not([hidden])){overflow:hidden;overscroll-behavior:none}
+ body:has(#play:not([hidden])) .shell{
+  --sw:calc(var(--game-vw,100vw) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+  --sh:calc(var(--game-vh,100svh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  position:fixed;inset:0 auto auto 0;width:var(--game-vw,100vw);height:var(--game-vh,100svh);
+  max-width:none;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;background:#211039;
+ }
+ @supports(height:100dvh){body:has(#play:not([hidden])) .shell{--sh:calc(var(--game-vh,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:var(--game-vh,100dvh)}}
+ body:has(#play:not([hidden])) .shell .top,body:has(#play:not([hidden])) .shell .foot{display:none}
+ body .shell #play:not([hidden]){flex:none;width:var(--sw);height:var(--sh);max-width:none;max-height:none;margin:0;padding:0}
+ body .shell #play #viewport{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;overflow:hidden;aspect-ratio:auto}
+ body .shell #play #game{display:block;width:100%;height:100%;border:0}
+ body .shell #play .hud{inset:7px 8px auto 8px;align-items:flex-start}
+ body .shell #play .hudgroup{padding:4px 6px;gap:2px;max-width:calc(100% - 112px)}
+ body .shell #play .hudgroup .stat{font-size:12px;padding:2px 5px;min-height:31px}
+ body .shell #play .hudgroup .stat small{font-size:9px}
+ body .shell #play #gameViewTools{display:flex;gap:9px;flex:0 0 auto}
+ body .shell #play .hud #pauseBtn,body .shell #play .hud #viewToggle{--size:44px;width:44px;height:44px;min-width:44px;min-height:44px;touch-action:manipulation}
+ body #play #viewToggle{display:none!important}
+ body.canGameFullscreen #play #viewToggle{display:grid!important;place-items:center}
+ body.nativeGameFullscreen #viewToggle .inward{display:block!important}
+ body.nativeGameFullscreen #viewToggle .outward{display:none!important}
+ body:not(.nativeGameFullscreen) #viewToggle .inward{display:none!important}
+ body:not(.nativeGameFullscreen) #viewToggle .outward{display:block!important}
+ body .shell #play .controls{position:absolute;inset:auto 9px 9px 9px;display:flex;align-items:flex-end;justify-content:space-between;transform:none;margin:0;pointer-events:none}
+ body .shell #play .controlset{display:flex;flex-direction:row;gap:10px;padding:0;pointer-events:none}
+ body .shell #play .controls .btn,body .shell #play .controls #fire,body .shell #play .controls #burst{
+  --size:clamp(48px,13.8svh,62px);font-size:12px;touch-action:none;pointer-events:auto;
+ }
+ body .shell #play .controls button:after{inset:-4px}
+ body .shell #play #tip:not([hidden]){bottom:32px;left:50%;transform:translateX(-50%);max-width:48%;font-size:clamp(10px,1.5vw,13px);padding:.25em .65em;white-space:normal;text-align:center}
+ body .shell #play .meter{bottom:11px;left:25%;right:25%;height:4px}
+ body .shell #play:has(#dialog:not([hidden])) .controls{display:none!important}
+ body .shell #play .how{display:none}
+ body .shell #play #dialog .modal{max-height:calc(var(--sh) - 12px);overflow:auto}
+}
+@media (orientation:landscape) and (min-aspect-ratio:2/1) and (max-height:590px){
+ body .shell #play .controls{inset:auto 9px 9px;align-items:end}
+ body .shell #play .controlset{flex-direction:column;gap:9px;padding:0}
+ body .shell #play .controls .btn,body .shell #play .controls #fire,body .shell #play .controls #burst{--size:clamp(48px,13svh,60px)}
+ body .shell #play #tip:not([hidden]){max-width:64%}
+ body .shell #play .meter{left:19%;right:19%}
+}
+
+@media (orientation:landscape) and (max-height:590px){
+ body .shell #play .hudgroup .stat{font-size:13px;min-height:33px;padding:3px 6px}
+ body .shell #play .hudgroup .stat small{font-size:10px}
+ body .shell #play .hud #viewToggle svg{width:23px;height:23px}
+ body .shell #play .hud #pauseBtn svg{width:23px;height:23px}
+ body .shell #play .controls .btn,body .shell #play .controls #fire,body .shell #play .controls #burst{--size:clamp(48px,14.4svh,64px)}
+}
+@media (orientation:landscape) and (min-aspect-ratio:2.4/1) and (max-height:590px){
+ body .shell #play .controls{inset:auto max(14px,6vw) 7px}
+ body .shell #play .controlset{gap:8px}
+ body .shell #play .controls .btn,body .shell #play .controls #fire,body .shell #play .controls #burst{--size:clamp(48px,15svh,64px)}
+ body .shell #play #tip:not([hidden]){top:8px;bottom:auto;left:52%;max-width:38%;font-size:clamp(10px,1.45vw,12px)}
+ body .shell #play .meter{bottom:6px;left:24%;right:24%}
+}
 </style></head><body><div class="shell">
 <header class="top"><button class="brand" id="home" aria-label="返回首页"><img src="art/startup-logo.webp" alt="MOODSTRIPE"><span>情绪色带</span></button><div id="gameKeys"><span><kbd>SPACE</kbd>二段跳</span><span><kbd>↓</kbd>滑铲</span><span id="attackKey"></span><span><kbd>Z</kbd>爆发</span></div><div class="topright"><button class="quiet" id="albumBtn" aria-label="每日委托" title="每日委托"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 2 20.6 10 30 12 23 19 24 29 16 24 7 29 9 19 2 12 12 10Z" fill="currentColor"/><path d="m12 16 3 3 6-7" stroke="white" stroke-width="2.8" fill="none"/></svg><b>图鉴</b></button><button class="quiet" id="settingsBtn" aria-label="音乐与设置" title="音乐与设置"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h22M5 16h22M5 25h22" stroke-width="3.4"/><g fill="#fff2d1"><circle cx="12" cy="7" r="3.4"/><circle cx="22" cy="16" r="3.4"/><circle cx="10" cy="25" r="3.4"/></g></svg><b>设置</b></button></div></header>
 <dialog id="impSelect" aria-labelledby="impName">
@@ -1301,6 +1363,7 @@ document.querySelectorAll('.posterPick').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.posterPick').forEach(p=>p.setAttribute('aria-pressed',String(p===b)));
 });
 const hands=matchMedia('(pointer:coarse),(max-height:590px) and (orientation:landscape)');
+const landscapeFull=matchMedia('(orientation:landscape) and (max-height:590px)');
 const portraitPhone=matchMedia('(orientation:portrait) and (max-width:700px)');
 const turn=window.screen?.orientation;
 let pendingStart=null;
@@ -1934,6 +1997,39 @@ function blendInk(goal,dt){
  if(Math.abs(goal-st.ink)<.0005)st.ink=goal;
 }
 const focusBtn=$('viewToggle');
+const fsElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+const fsRequest=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
+const fsExit=document.exitFullscreen||document.webkitExitFullscreen;
+let gameFullscreenOwned=false;
+const canGameFullscreen=!!(fsRequest&&fsExit&&(document.fullscreenEnabled||document.webkitFullscreenEnabled));
+document.body.classList.toggle('canGameFullscreen',canGameFullscreen);
+function syncVisibleViewport(){
+ const v=window.visualViewport;
+ if(v&&Math.abs(v.scale-1)<.04){document.documentElement.style.setProperty('--game-vw',Math.floor(v.width)+'px');document.documentElement.style.setProperty('--game-vh',Math.floor(v.height)+'px')}
+ else{document.documentElement.style.removeProperty('--game-vw');document.documentElement.style.removeProperty('--game-vh')}
+ if(landscapeFull.matches){
+  const full=!!fsElement();document.body.classList.toggle('nativeGameFullscreen',full);
+  focusBtn.title=full?'退出浏览器全屏':'浏览器全屏';focusBtn.setAttribute('aria-label',focusBtn.title);focusBtn.setAttribute('aria-pressed',String(full));
+ }
+}
+function leaveGameFullscreen(){
+ if(gameFullscreenOwned&&fsElement()&&fsExit){try{Promise.resolve(fsExit.call(document)).catch(()=>{})}catch{}}
+ gameFullscreenOwned=false
+}
+async function toggleGameFullscreen(){
+ if(!canGameFullscreen)return;
+ if(fsElement()){try{await fsExit.call(document)}catch{}gameFullscreenOwned=false;return}
+ try{await fsRequest.call(document.documentElement);gameFullscreenOwned=!!fsElement()}
+ catch{if(st&&screen==='run')tell('已铺满页面 · 浏览器未允许独占全屏',1.7)}
+ syncVisibleViewport()
+}
+window.visualViewport?.addEventListener('resize',syncVisibleViewport);
+window.addEventListener('resize',syncVisibleViewport);
+landscapeFull.addEventListener?.('change',syncVisibleViewport);
+document.addEventListener('fullscreenchange',syncVisibleViewport);
+document.addEventListener('webkitfullscreenchange',syncVisibleViewport);
+syncVisibleViewport();
+
 function focusMode(on){
  document.body.classList.toggle('wideView',on);
  focusBtn.setAttribute('aria-pressed',String(on));
@@ -1941,7 +2037,7 @@ function focusMode(on){
  focusBtn.setAttribute('aria-label',focusBtn.title);
  requestAnimationFrame(()=>{if(st&&!play.hidden){resize();draw();hud()}});
 }
-focusBtn.onclick=()=>focusMode(!document.body.classList.contains('wideView'));
+focusBtn.onclick=()=>landscapeFull.matches?toggleGameFullscreen():focusMode(!document.body.classList.contains('wideView'));
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{
  if(!play.hidden&&st){resize();draw();hud()}
 }).observe($('viewport'));
@@ -2365,7 +2461,7 @@ function drawImp(g){
  const starX=PX+191,starY=FLOOR-95;
  g.save();
  const shade=g.createLinearGradient(0,0,0,FLOOR);
- shade.addColorStop(0,'#16082d35');shade.addColorStop(.83,'#25084050');shade.addColorStop(1,'#240b3635');g.fillStyle=shade;g.fillRect(0,0,1200,FLOOR);
+ shade.addColorStop(0,'#16082d35');shade.addColorStop(.83,'#25084050');shade.addColorStop(1,'#240b3635');g.fillStyle=shade;const bleed=landscapeFull.matches?Math.max(0,(g.canvas.width/g.getTransform().a-1200)/2):0;g.fillRect(-bleed,0,1200+2*bleed,FLOOR);
  ep(g,x,FLOOR,126,12,'#160b3588');
  // A restrained comic focus halo, behind the original Blender sprite.
  g.save();g.globalAlpha=b.hp<=2?.46:.22;
@@ -2866,7 +2962,7 @@ for(const [idx,x] of [[0,4070],[1,7400]])put(x,FLOOR-56,'drone',{hp:3+i,max:3+i}
  return {objects:objects.sort((a,b)=>a.x-b.x),platforms,gaps,signs,checkpoints,end:(mode==='story'?l.race:l.time)*speed()+PX};
 }
 
-function resize(){if(play.hidden)return;const r=$('viewport').getBoundingClientRect(),a=Math.min(Math.max(1.35,devicePixelRatio||1),1.65,1810/Math.max(1,r.width));if(r.width<1)return;W=1200;H=680;canvas.width=Math.round(r.width*a);canvas.height=Math.round(r.height*a);}
+function resize(){if(play.hidden)return;const r=$('viewport').getBoundingClientRect(),a=Math.min(Math.max(1.35,devicePixelRatio||1),1.65,1810/Math.max(1,r.width));if(r.width<1||r.height<1)return;W=1200;H=680;const w=Math.round(r.width*a),h=Math.round(r.height*a);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;}
 function begin(i=level,drill=false,rush=false){
  if(rush)i=0;
  if(portraitPhone.matches){pendingStart=[i,drill,rush];syncOrientation();return}
@@ -2895,7 +2991,7 @@ window.scrollTo(0,0);
  if(drill)enterImp(true);
  $('tip').hidden=false;resize();hud();notify(drill?(rush?'三色接力':'试战 · '+impName()):'进入 '+(mode==='story'?levels[level].name:modes[mode].name));
 }
-function goMenu(){audition=null;if(st)role=st.leader;focusMode(false);screen='menu';$('home').setAttribute('aria-label','返回首页');st=null;if(mode==='story'&&!unlocked(level))level=0;play.hidden=true;menu.hidden=false;$('hint').hidden=false;$('dialog').hidden=true;renderMenu();showMenuPage('map');}
+function goMenu(){leaveGameFullscreen();audition=null;if(st)role=st.leader;focusMode(false);screen='menu';$('home').setAttribute('aria-label','返回首页');st=null;if(mode==='story'&&!unlocked(level))level=0;play.hidden=true;menu.hidden=false;$('hint').hidden=false;$('dialog').hidden=true;renderMenu();showMenuPage('map');}
 function tell(s,t=.93){if(st){st.notice=s;st.noteUntil=st.t+t;notify(s);}}
 function gain(n){st.shards+=n;chargeUp(n*3);st.score+=n*(st.gold>st.t?300:st.boostUntil>st.t?200:100)}
 function streak(){st.combo++;st.max=Math.max(st.max,st.combo);if(st.combo>=st.boostMark+12&&st.t>=st.boostUntil&&st.t>=st.gold){st.boostMark=st.combo;st.boostUntil=st.t+4;tell('复色爆发 · 4 秒双倍得分',1.5);beep(520,.19,'triangle',.07,1040);}}
@@ -3404,13 +3500,21 @@ function drawHazards(g,l){
 }
 function draw(){
  if(!st||play.hidden)return;
- const l=levels[level],r=roles[role];cx.setTransform(canvas.width/1200,0,0,canvas.height/680,0,0);
+ const l=levels[level],r=roles[role];
+ const full=landscapeFull.matches;
+ const visibleHeight=canvas.width/canvas.height>=2.4?585:620;
+ const scale=full?Math.min(canvas.width/1200,canvas.height/visibleHeight):0;
+ const sy=full?scale:canvas.height/680,ox=full?(canvas.width-1200*scale)/2:0,oy=full?Math.max(0,(canvas.height-680*scale)/2):0;
+ if(full){cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#211039';cx.fillRect(0,0,canvas.width,canvas.height)}
+ cx.setTransform(canvas.width/1200,0,0,sy,0,oy);
  const fill=clamp(st.shards/(st.mode==='endless'?70:l.target),0,1);
  drawWorld(cx,st.mode==='endless'?st.scene%3:level);
  if(st.mode!=='story'&&!special()&&fill<1){cx.globalAlpha=(1-fill)*.12;cx.fillStyle='#45414e';cx.fillRect(0,0,1200,FLOOR-1);cx.globalAlpha=1;}
+ // Keep characters, rivals, collision cues and scenery geometry uniformly scaled.
+ if(full)cx.setTransform(scale,0,0,scale,ox,oy);
  drawHazards(cx,l);
  if(st.mini)drawImp(cx);else if(special())drawChallenge(cx);else scoreTag(cx);
-if(!st.mini&&st.mode==='story'&&canvas.clientWidth>880){
+if(!full&&!st.mini&&st.mode==='story'&&canvas.clientWidth>880){
  const badgeX=854;rr(cx,badgeX,16,176,42,21,'#211034ef','#c3b1f9',1.8);
  pol(cx,[badgeX+15,37,badgeX+24,24,badgeX+33,37,badgeX+24,50],'#65ffdf','#ffffff',1.5);
  tx(cx,badgeX+60,43,16,st.prisms>=2?'达标':st.prisms+' / 2','#fff');
