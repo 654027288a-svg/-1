@@ -875,7 +875,7 @@ body #play .controls button.hitNow,body #play .controls #fire.hitNow{--paint:#65
 <header class="top"><button class="brand" id="home" aria-label="返回首页"><img src="art/MOODSTRIPE.webp" alt="MOODSTRIPE"><span>情绪色带</span></button><div id="gameKeys"><span><kbd>SPACE</kbd>二段跳</span><span><kbd>↓</kbd>滑铲</span><span id="attackKey"></span><span><kbd>Z</kbd>爆发</span></div><div class="topright"><button class="quiet" id="albumBtn" aria-label="每日委托" title="每日委托"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 2 20.6 10 30 12 23 19 24 29 16 24 7 29 9 19 2 12 12 10Z" fill="currentColor"/><path d="m12 16 3 3 6-7" stroke="white" stroke-width="2.8" fill="none"/></svg><b>图鉴</b></button><button class="quiet" id="settingsBtn" aria-label="音乐与设置" title="音乐与设置"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h22M5 16h22M5 25h22" stroke-width="3.4"/><g fill="#fff2d1"><circle cx="12" cy="7" r="3.4"/><circle cx="22" cy="16" r="3.4"/><circle cx="10" cy="25" r="3.4"/></g></svg><b>设置</b></button></div></header>
 <main id="menu" class="menu">
 <section id="entryUI" class="entryUI" aria-label="游戏主界面">
-<div class="cinema" id="cinema"><span id="filmStatus" aria-live="polite">1080P · 高清动态海报</span><img id="posterShow" src="art/poster-0.webp" width="1672" height="941" alt="MOODSTRIPE 天际接力 · 海报" fetchpriority="high"><video id="film" src="art/remix-opening-hd.mp4" poster="art/remix-cover.webp" preload="metadata" muted playsinline loop aria-label="MOODSTRIPE 三人登场"></video><div class="cineTools"><button id="filmToggle" aria-label="播放短片"></button><button id="filmAudio" aria-label="播放原声"></button></div><div class="cinebar" id="filmBar"></div></div><nav class="posterTools" aria-label="高清海报图鉴"><button class="turnPage" id="printPrev" aria-label="上一张海报">‹</button><button class="posterPick" data-poster="0" aria-pressed="false">全员</button><button class="posterPick" data-poster="1" aria-pressed="false">KIKI</button><button class="posterPick" data-poster="2" aria-pressed="false">VIVI</button><button class="posterPick" data-poster="3" aria-pressed="false">LULU</button><button class="posterPick" data-poster="4" aria-pressed="true">天际</button><button class="posterPick" data-poster="5" aria-pressed="false">音浪</button><button class="posterPick" data-poster="6" aria-pressed="false">极速</button><button class="turnPage" id="printNext" aria-label="下一张海报">›</button><a id="posterDownload" href="art/poster-0.webp" download="MOODSTRIPE-sky.webp">保存海报 ↓</a></nav>
+<div class="cinema" id="cinema"><span id="filmStatus" aria-live="polite">原版登场短片 · 1080P</span><img id="posterShow" src="art/poster-0.webp" width="1672" height="941" alt="MOODSTRIPE 天际接力 · 海报" fetchpriority="high"><video id="film" src="art/opening.mp4?v=original-5" poster="art/poster.jpg" preload="metadata" muted playsinline loop aria-label="MOODSTRIPE 三人登场"></video><div class="cineTools"><button id="filmToggle" aria-label="播放短片"></button><button id="filmAudio" aria-label="播放原声"></button></div><div class="cinebar" id="filmBar"></div></div><nav class="posterTools" aria-label="高清海报图鉴"><button class="turnPage" id="printPrev" aria-label="上一张海报">‹</button><button class="posterPick" data-poster="0" aria-pressed="false">全员</button><button class="posterPick" data-poster="1" aria-pressed="false">KIKI</button><button class="posterPick" data-poster="2" aria-pressed="false">VIVI</button><button class="posterPick" data-poster="3" aria-pressed="false">LULU</button><button class="posterPick" data-poster="4" aria-pressed="true">天际</button><button class="posterPick" data-poster="5" aria-pressed="false">音浪</button><button class="posterPick" data-poster="6" aria-pressed="false">极速</button><button class="turnPage" id="printNext" aria-label="下一张海报">›</button><a id="posterDownload" href="art/poster-0.webp" download="MOODSTRIPE-sky.webp">保存海报 ↓</a></nav>
 <div class="loginrow"><div><h1>把城市重新上色！</h1><button type="button" id="quickBounce" aria-label="试玩弹跳工厂"><img alt="" src="art/machine-target.webp">试玩弹跳工厂　▶</button><small id="missionLine"></small></div><button class="cta" id="entryBtn" aria-label="开始游戏" title="开始游戏"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4Q7 1 10 3L29 14Q32 16 29 18L10 29Q7 31 7 28Z" fill="currentColor"/></svg><b>开始游戏</b></button></div>
 
 
@@ -940,11 +940,11 @@ const modes={
 const film=$('film'),musicPlayer=new Audio(),musicNames=['糖果弹跳','霓虹超车','星环漫游'], gear=new Image(), rigPics=[];
 gear.src='art/gear.webp';
 const fxPool=Array.from({length:6},(_,i)=>new Audio('art/fx'+i+'.mp3'));
-let song=-1,holdFire=false,filmSound=false,preview=false,filmStopped=true,filmWanted=false,filmKind='hd';
+let song=-1,holdFire=false,filmSound=false,preview=false,filmStopped=save.reduced,filmWanted=true;
 const firePointers=new Set(),canvasPointers=new Map();let keyFire=false;
 const refreshFire=()=>{holdFire=keyFire||firePointers.size>0};
 function clearInputs(){keyFire=false;firePointers.clear();canvasPointers.clear();refreshFire()}
-function chooseFilm(kind){if(filmKind===kind)return;film.pause();filmKind=kind;film.src=kind==='hd'?'art/remix-opening-hd.mp4':'art/opening.mp4?v=1080p-4';film.poster=kind==='hd'?'art/remix-cover.webp':'art/poster.jpg';$('filmStatus').textContent=kind==='hd'?'1080P · 高清动态海报':'原版登场短片 · 1080P'}
+
 save.music??='auto';save.vol??=48;save.fxVol??=65;
 const musicInput='<label class="flex">背景音乐<select class="mixPick"><option value="auto">跟随角色</option><option value="cycle">三曲轮播</option><option value="0">Kiki · 糖果弹跳</option><option value="1">Vivi · 霓虹超车</option><option value="2">Lulu · 星环漫游</option><option value="off">关闭音乐</option></select></label><label class="flex">音乐音量<input class="vol" type="range" min="0" max="100"></label><label class="flex">音效音量<input class="fxVol" type="range" min="0" max="100"></label>';
 function bindMix(el){
@@ -971,26 +971,26 @@ function beatLength(){return [60/128,.375,.50][song>=0&&save.music!=='off'?song:
 function filmSync(){
  $('cinema').classList.toggle('filmMode',filmWanted);
  let active=filmWanted&&screen==='menu'&&menuPage==='entry'&&$('settingsOverlay').hidden&&$('albumOverlay').hidden&&!document.hidden;
- if(!active||filmStopped||portraitPhone.matches)film.pause();else{film.muted=filmKind==='hd'||!filmSound;film.play().catch(()=>{film.muted=true;filmSound=false;film.play().catch(()=>{});drawIcons()})}
+ if(!active||filmStopped||portraitPhone.matches)film.pause();else{film.muted=!filmSound;film.play().catch(err=>{if(err?.name==='AbortError'||!filmWanted||filmStopped||portraitPhone.matches||screen!=='menu'||menuPage!=='entry'||document.hidden)return;film.muted=true;filmSound=false;film.play().catch(()=>{});drawIcons()})}
  drawIcons()
 }
 function drawIcons(){
  const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
  $('filmToggle').innerHTML=icon(!filmWanted||film.paused?'M6 3L21 12 6 21Z':'M5 4H10V20H5ZM14 4H19V20H14Z');
- $('filmToggle').title=!filmWanted||film.paused?(filmKind==='hd'?'播放高清动态海报':'播放原版短片'):'暂停短片';
+ $('filmToggle').title=!filmWanted||film.paused?'播放原版登场短片':'暂停短片';
  $('filmAudio').innerHTML=icon('M2 9H6L12 4V20L6 15H2Z '+(filmSound?'M14 8Q20 12 14 16V14Q16 12 14 10ZM17 4Q28 12 17 20L16 18Q25 12 16 6Z':'M15 8L18 11 21 8 22 9 19 12 22 15 21 16 18 13 15 16 14 15 17 12 14 9Z'));
- $('filmAudio').title=filmKind==='hd'?'播放高清登场短片及原声':filmSound?'关闭原片原声':'播放原片原声';
+ $('filmAudio').title=filmSound?'关闭原片原声':'播放原片原声';
  for(const k of ['filmToggle','filmAudio'])$(k).setAttribute('aria-label',$(k).title)
 }
 film.onplay=film.onpause=drawIcons;film.ontimeupdate=()=>{$('filmBar').style.width=(100*film.currentTime/(film.duration||20))+'%'};
 $('filmToggle').onclick=()=>{if(!filmWanted){filmWanted=true;filmStopped=false}else filmStopped=!film.paused;filmSync()};
-$('filmAudio').onclick=()=>{const fromHQ=filmKind==='hd';chooseFilm('original');filmWanted=true;filmSound=fromHQ||!filmSound;filmStopped=false;filmSync()};
+$('filmAudio').onclick=()=>{filmWanted=true;filmSound=!filmSound;filmStopped=false;filmSync()};
 film.onclick=$('filmToggle').onclick;
 const posterSet=['cover','kiki','vivi','lulu','sky','wave','duo'];let currentPoster=4;
-$('posterShow').onclick=()=>{filmWanted=true;filmStopped=false;filmSync()};
+
 document.querySelectorAll('.posterPick').forEach(b=>b.onclick=()=>{
  const i=Number(b.dataset.poster),id=posterSet[i],src=i<4?'art/remix-'+id+'.webp':'art/poster-'+(i-4)+'.webp';currentPoster=i;
- filmWanted=false;filmStopped=true;filmSound=false;chooseFilm('hd');filmSync();
+ filmWanted=false;filmStopped=true;filmSound=false;filmSync();
  $('posterShow').src=src;$('posterShow').alt='MOODSTRIPE '+['全员','KIKI','VIVI','LULU','天际接力','音浪对决','极速双人组'][i]+' · 海报';
  $('posterDownload').href=src;$('posterDownload').download='MOODSTRIPE-'+id+'.webp';
  document.querySelectorAll('.posterPick').forEach(p=>p.setAttribute('aria-pressed',String(p===b)));
@@ -1166,11 +1166,11 @@ function segmentKit(source,rect,path){
 }
 async function loadSprites(){
  await Promise.all(specs.map(async(d,i)=>{
- const sheet=new Image();sheet.src=comicSrc[i+6];await sheet.decode();
+ const sheet=new Image(),profile=new Image();sheet.src=comicSrc[i+6];profile.src='art/stride-'+i+'.webp';const ready=profile.decode().then(()=>prepareRunner(profile,i)).catch(()=>null);await sheet.decode();
  const body=segmentKit(sheet,[0,0,443,353],d.core),shoe=segmentKit(sheet,d.shoe,["M714 374L730 368 745 358 766 355 793 353 814 357V440H714Z","M704 378L749 368 763 362 795 370H810V439H704Z","M699 343L720 345 739 343 754 334 763 327H811V441H699Z"][i]);
  const whole=segmentKit(sheet,[0,0,443,443]);
  rigPics[i]=comicSrc[i];
- const carry=segmentCarry(sheet,carrySpecs[i]);kits[i]={body,carry,shoe,whole};
+ const carry=segmentCarry(sheet,carrySpecs[i]);kits[i]={body,carry,shoe,whole,side:await ready};
  }));
  await Promise.all(comicSrc.slice(0,6).map(async(src,i)=>{let img=new Image();img.src=src;await img.decode();comicImages[i]=img}));
  if(screen==='menu')renderMenu()
@@ -1186,31 +1186,121 @@ function comicPulse(g){
  g.drawImage(comicImages[role+3],-465-9*dt,-32,470,264);g.restore()
 }
 
-const PI2=Math.PI*2, strideLength=166;const strideFor=i=>[152,180,164][i];
+// Each actor is registered to the hip, not the bounding box of the hair.
+// Source points are in the two original side-on cels. Paint stays attached to the bones.
+const sideParts=[
+ {hip:[208,278],size:.357,neck:[283,166],pin:[235,85],sockets:[[252,182],[284,190]],arm:[67,60],
+  head:'M225 0H438V155L356 174L341 190L329 194L297 182L277 186L269 165L220 158L204 141L238 98Z',
+  tail:'M0 0H227L254 63L231 110L206 138L186 145L120 182L42 192H0Z',
+  top:'M111 228L200 210L234 185L247 166L271 164L300 164L289 207L265 253L303 286L283 291L245 315L215 319L155 279L109 277Z',
+  up:['M246 162Q275 158 271 186L254 196L234 185L187 177L180 157L201 140Z',252,177,196,159],
+  low:['M201 147L208 167L166 192L169 215L118 219L124 180L184 148Z',195,158,150,196],
+  far:['M298 221L333 216L349 183L396 185L386 242L347 239L307 246Z',312,229,365,207],
+  boot:['M602 343L625 330L649 339L678 344L692 352L687 361L709 374L730 397V441H600Z',648,397,430]},
+ {hip:[209,239],size:.385,neck:[291,146],pin:[272,99],sockets:[[241,161],[295,191]],arm:[66,77],
+  head:'M251 0H440V150L351 175L301 169L255 138L244 111Z',
+  tail:'M87 0H273L288 65L275 108L279 138L203 136L114 142Z',
+  top:'M182 218L201 194L231 188L223 144L265 137L293 148L315 173L302 201L276 218L248 235L247 246L201 235Z',
+  up:['M179 143L248 136Q270 151 253 178L241 192L176 184L161 173Z',242,162,182,164],
+  low:['M182 145L200 166L190 186L153 211L156 256L105 257L105 185L121 159Z',179,163,131,230],
+  far:['M306 227L330 208L352 198L358 166L403 165L399 217L355 246L313 247Z',318,231,376,190],
+  boot:['M589 370L630 368L668 372L673 383L718 382V440H590Z',644,397,429]},
+ {hip:[214,253],size:.377,neck:[293,146],pin:[257,101],sockets:[[230,168],[297,204]],arm:[78,64],
+  head:'M200 0H401V147L338 170L292 159L263 139L236 138L207 125L220 99L241 74L204 59Z',
+  tail:'M12 0L187 0L202 55L240 71L272 81L263 115L229 138L141 151L113 190H9Z',
+  top:'M145 216L163 195L193 183L230 153L250 137L287 144L319 162L311 188L301 192L288 218L296 254L258 258L228 279L206 286L175 276L155 249L137 239Z',
+  up:['M144 153L196 141L239 148L260 166L250 190L162 206L142 195Z',237,168,158,177],
+  low:['M153 152L170 179L162 202L138 219L135 243H85V194L106 165Z',151,178,118,221],
+  far:['M291 227L314 197L344 189L375 169L402 191L373 229L338 241L304 245Z',309,219,374,194],
+  boot:['M613 369L643 334L669 330L697 340L713 352L709 382L743 395L744 437H611Z',667,393,424]}
+];
+function prepareRunner(sheet,i){
+ const d=sideParts[i],pieces={};
+ for(const k of ['top','head','tail','up','low','far','boot']){
+  const p=d[k],ax=p instanceof Array?p[1]:0,ay=p instanceof Array?p[2]:0;
+  const path=new Path2D(p instanceof Array?p[0]:p);
+  const bounds=k==='boot'?[582,306,173,136]:k==='head'?[180,0,256,212]:k==='tail'?[0,0,302,206]:k==='top'?[90,118,237,220]:k==='far'?[275,148,143,121]:[72,115,220,160];
+  const [x,y,w,h]=bounds,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const g=cv.getContext('2d');g.translate(-x,-y);g.clip(path);g.drawImage(sheet,0,0);
+  pieces[k]={cv,x:x-ax,y:y-ay};
+ }
+ return pieces
+}
+function drawSide(g,i,b,farOnly=false){
+ const d=sideParts[i],pieces=kits[i].side,scale=d.size*(1-.14*b.slide),ink='#160d29';
+ const a=PI2*b.phase;
+ const drive=b.drive*(1-b.jump)*(1-b.slide);
+ const pitch=[-.045,.014,-.04][i]+(.041*Math.sin(2*a-.5)+.028*Math.sin(a))*drive-.20*b.jump+.13*b.landing-1.18*b.slide;
+ const part=(k)=>{const p=pieces[k];g.drawImage(p.cv,p.x,p.y)};
+ const pivot=(k,[x,y],ang)=>{g.save();g.translate(x,y);g.rotate(ang);g.translate(-x,-y);part(k);g.restore()};
+ const bone=(k,x,y,len,angle)=>{
+  const [,x1,y1,x2,y2]=d[k],s=len/Math.hypot(x2-x1,y2-y1);
+  g.save();g.translate(x,y);g.rotate(angle-Math.atan2(y2-y1,x2-x1));g.scale(s,s);part(k);g.restore()
+ };
+ function arm(far){
+  const [x,y]=d.sockets[+far], [l,m]=d.arm;
+  const lead=st.lead===far;
+  const power=blend(Math.cos(a+.43)*(far?-1:1),lead?1:-1,b.jump);
+  const swing=blend(power,far?-1:1,b.slide);
+  const upper=blend(2.15+swing*[1.27,1.25,1.21][i]-.07*b.jump,far?1.5:3.58,b.slide);
+  const fore=blend(upper-(1.32-.08*swing+.055*Math.sin(a+.37)*(far?-1:1)*drive),far?.91:3.08,b.slide);
+  const ex=x+l*Math.cos(upper),ey=y+l*Math.sin(upper);
+  if(far){
+   const r=[12,18,19][i],tone=['#de8b73','#ae135b','#8443ba'][i];
+   ln(g,x,y,ex,ey,ink,r*2+6);ln(g,x,y,ex,ey,tone,r*2);
+   ln(g,x+4,y-4,ex+4,ey-4,['#ffba91','#f52872','#b168ec'][i],r*.65);
+   ep(g,ex,ey,r,r,tone,ink);
+   bone('far',ex,ey,m,fore)
+  }else{
+   const r=[13,18,21][i],tone=['#ffc7a3','#ec247e','#b564e9'][i];
+   ep(g,x,y,r+5,r+5,tone,ink);
+   ep(g,ex,ey,r,r,tone,ink);
+   bone('up',x,y,l,upper);bone('low',ex,ey,m,fore);
+   ep(g,ex,ey,r*.72,r*.74,tone)
+  }
+ }
+ g.save();g.translate(b.hipX,b.hipY);g.rotate(pitch);g.scale(scale,scale);g.translate(-d.hip[0],-d.hip[1]);
+ if(farOnly){arm(true);g.restore();return}
+ // Fill the socket under the near sleeve during the forward swing.
+ if(i===0)pol(g,[214,225,246,169,277,161,286,197,247,251],'#1285c6',ink,5);
+ else if(i===1)pol(g,[203,217,234,146,274,146,293,179,249,238],'#e62979',ink,5);
+ else pol(g,[159,218,189,160,242,150,285,161,263,211,210,248],'#a654e5',ink,5);
+ part('top');
+ const nod=-pitch*.55+drive*.034*Math.cos(2*a-.57);
+ const hair=drive*([.162,.10,.135][i]*Math.sin(2*a-1.78)+.039*Math.sin(a-.8))+.15*b.jump*clamp(st.vy/680,-1,1);
+ g.save();g.translate(...d.neck);g.rotate(nod);g.translate(-d.neck[0],-d.neck[1]);
+ pivot('tail',d.pin,hair);part('head');g.restore();
+ arm(false);g.restore()
+}
+
+const PI2=Math.PI*2, strideLength=174;const strideFor=i=>[163,183,171][i];
 function blend(a,b,t){return a+(b-a)*t}
 function ramp(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
 // Heel at contact, plant, toe roll, heel recovery, knee drive and extension.
+// The stride phase is distance based. The foot on the ground has zero world velocity.
+// During toe-off the ankle rolls forward around the toe, then swings through with a high heel.
 const steps=[
- [0,23.2,0,-.09],[.075,10.15,0,0],[.20,-9.6,0,0],[.30,-25.4,0,.42],
- [.37,-37,10,.91],[.47,-48,31,1.31],[.56,-37,36,1.36],
- [.66,-14,30,1.07],[.76,9,24,.62],[.86,34,13,.03],[.94,34,5,-.19],[1,23.2,0,-.09]
+ [0,18,0,-.085],[.06,7.56,0,0],[.195,-15.93,0,.012],[.276,-30.024,0,.41],
+ [.322,-38.1,1.8,.72],[.394,-50,12,.98],[.46,-55,22,1.17],
+ [.54,-48,32,1.34],[.625,-33,35,1.37],[.704,-11,32,1.03],
+ [.778,14,26,.6],[.85,34,21,.08],[.903,39,12,-.225],[.955,29.2,4,-.17],[1,18,0,-.085]
 ];
 function foot(u,i=role){
  let j=0;while(j<steps.length-2&&u>steps[j+1][0])j++;
- const a=steps[j],b=steps[j+1],prev=steps[j-1]||[-.06,34,5,-.19],next=steps[j+2]||[1.075,10.15,0,0];
+ const a=steps[j],b=steps[j+1],prev=steps[j-1]||[-.045,29.2,4,-.17],next=steps[j+2]||[1.06,7.56,0,0];
  const h=b[0]-a[0],t=(u-a[0])/h;
  let [x,lift,ang]=[1,2,3].map(k=>{
   const v0=(b[k]-prev[k])/(b[0]-prev[0]),v1=(next[k]-a[k])/(next[0]-a[0]);
   return blend(a[k],b[k],t*t*(3-2*t))+h*t*(1-t)*((1-t)*v0-t*v1)
  });
- 
- const y=12.1*Math.cos(ang)+(ang>=0?18:-10)*Math.sin(ang)+Math.max(0,lift);
- if(u<=.3)x=23.2-u*strideLength;
+ if(u<=.276)x=18-u*strideLength;
+ const y=12.45*Math.cos(ang)+(ang>=0?22:-12)*Math.sin(ang)+Math.max(0,lift);
  return [x*strideFor(i)/strideLength,-y,ang]
 }
+
 function bodyPose(i,forceAttack=false){
  const phase=(st.dist/strideFor(i))%1,t=st.t, wave=PI2*(phase*2-.13);
- const carrying=!forceAttack&&st.fireFlash<=t&&st.boostCast<=t;
+ const carrying=!forceAttack&&st.fireFlash<=t&&st.boostCast<=t&&!(holdFire&&st.shots&&t<st.nextShot+.05);
  const airborne=!st.grounded;
  const jump=airborne?ramp((t-st.jumpAt)/.09):0;
  const landing=st.landAt<0 ? 0:Math.max(0,1-(t-st.landAt)/.15);
@@ -1219,9 +1309,9 @@ function bodyPose(i,forceAttack=false){
  const fire=st.fireFlash>t?1-ramp((t-st.fireFlash+.31)/.16):0;
  const a=blend(-.075,(carrying?[.34,.41,.31][i]:[.27,.31,.26][i])-.066*Math.sin(wave)+Math.sin(phase*PI2)*.035,drive);
  let pitch=blend(a,clamp(st.vy/4400+.12,-.012,.24),jump)+landing*.13-fire*.048;
- const height=blend(72,[71,67,71][i]-[7.5,4.4,6.8][i]*Math.cos(wave-1.05),drive);
+ const height=blend(72,[72,70.8,71.5][i]-[7.4,5.4,6.6][i]*Math.cos(phase*PI2*2-1.38),drive);
  let hipY=blend(blend(-height,-70,jump)+landing*8,-25,slide);
- const hipX=blend(-3+2.4*Math.sin(wave),-26,slide)-fire*2;
+ const hipX=blend(-2+1.25*Math.sin(wave),-26,slide)-fire*2;
  // Keep each planted ankle on its authored track, and move the pelvis within the two-bone reach.
  // This avoids extending the shins when the leading/recovering leg is far from the hips.
  if(!airborne&&!slide&&drive>.99){
@@ -1297,6 +1387,10 @@ function drawBootLeg(g,i,b,back){
  for(let n=0;n<3;n++)ln(g,-9,L-17+n*5,7,L-20+n*5,dark,1.5);
  }
  });
+ if(kits[i].side){
+ const boot=kits[i].side.boot,[,ax,ay,sole]=sideParts[i].boot;
+ const unit=12.6/(sole-ay);g.save();g.translate(x,y);g.rotate(ang);g.scale(unit,unit);g.drawImage(boot.cv,boot.x,boot.y);g.restore();g.restore();return
+ }
  const [sx,sy,w,h,ax,ay,floor]=d.shoe;
  g.save();g.translate(x,y);g.rotate(ang);let unit=12.5/(floor-ay);
  g.scale(unit,unit);g.drawImage(kits[i].shoe,sx-ax,sy-ay);g.restore();
@@ -1308,25 +1402,31 @@ function runner(g,x,y,i){
  if(!kits[i])return;
  const b=bodyPose(i),d=b.carrying?carrySpecs[i]:specs[i],active=st.boostCast>st.t;
  g.save();g.translate(x,y);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
- if(st.grounded)ep(g,-3,0,45+b.slide*19,4,"#1604268a");
+ if(st.grounded){
+ const u=(b.phase*2)%1;
+ const rise=b.drive*(1-b.slide)*ramp((u-.56)/.20)*ramp((1-u)/.19);
+ g.save();g.globalAlpha=1-.68*rise;ep(g,-3,0,44+b.slide*19-8*rise,4,'#16042699');g.restore()
+ }
  if(!save.reduced&&!st.count){
  for(let j=0;j<3;j++){
  const sy=b.hipY-23+j*8;
  ln(g,b.hipX-29-j*9,sy,b.hipX-(active?135:75)-11*Math.sin(st.t*17+j*4),sy,rColor()+(active?'c9':'90'),active?4:2)
  }
  if(!b.jump&&!b.slide)for(let j=0;j<3;j++){
- const a=(b.phase*2+j/3)%1;
- ep(g,-21-a*84,-4-8*a,6*(1-a),3*(1-a),'#ffe7ffff')
+ const a=(b.phase*2+.38+j*.087)%1;if(a>.59)continue;
+ ep(g,-28-a*127,-4-20*a,5.5*(1-a*1.5),2.8*(1-a*1.5),'#ffe7ffff')
  }
  }
  if(st.inv>st.t&&!save.reduced&&Math.floor(st.t*10)%2)g.globalAlpha=.74;
  lg.setTransform(2,0,0,2,220,330);lg.clearRect(-110,-165,220,185);
+ if(b.carrying&&kits[i].side&&b.drive>.1)drawSide(g,i,b,true);
  drawBootLeg(lg,i,b,true);
  lg.globalCompositeOperation='source-atop';lg.fillStyle='#24134555';lg.fillRect(-110,-165,220,185);lg.globalCompositeOperation='source-over';
  drawBootLeg(lg,i,b,false);
  g.drawImage(legBuffer,-110,-165,220,185);
+ if(b.carrying&&kits[i].side&&b.drive>.1)drawSide(g,i,b);else{
  g.save();g.translate(b.hipX,b.hipY);g.rotate(b.pitch);g.scale(b.scale,b.scale);
- g.drawImage(b.carrying?kits[i].carry:kits[i].body,d.left-d.hip[0],-d.hip[1]);g.restore();
+ g.drawImage(b.carrying?kits[i].carry:kits[i].body,d.left-d.hip[0],-d.hip[1]);g.restore();}
  let [xx,yy]=b.tip;
  if(active){g.beginPath();g.arc(0,b.hipY-10,92,-Math.PI/2,PI2*(st.boostCast-st.t)/4-Math.PI/2);g.strokeStyle=rColor();g.lineWidth=3;g.stroke()}
  if(b.fire>.1&&!save.reduced){
@@ -1768,7 +1868,7 @@ function drawFactory(g){
    ep(g,x,572,93,15,'#1e093e93');
    machine(g,'spring',x,538,214,160);
    machine(g,'cap',x,538-lift,214,160);
-   if(active)ep(g,x,522,99,20,'#fff7af40','#fff3ab',5);
+   if(active)ep(g,x,522,99,20,'#fff7af40','#fff3ab');
   }else if(p.kind===1){
    const lift=p.ok&&age<.8?Math.sin(age/.8*Math.PI)*28:0;
    machine(g,'scanner',x,434-lift,214,218);
