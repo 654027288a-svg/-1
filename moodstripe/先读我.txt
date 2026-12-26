@@ -1,0 +1,10 @@
+﻿MOODSTRIPE R08 · R07 增量升级包
+
+仅供已有 R07 完整游戏目录的玩家使用。这个目录内应同时有 index.html、art 目录和 source 目录。
+
+1. 复制一份完整的 R07 目录，保留原目录作备份。
+2. 将本压缩包解压到复制的目录，选择合并 art 和 source 文件夹，替换 index.html 与 source/README.md。
+3. 打开新目录中的 index.html，首页会出现「BOSS 试战 · 接力」。
+4. 玩法、操作和 Blender 工程说明见 source/README.md。
+
+原版片头、角色、音频和街景沿用 R07 文件。本包不含这些未变更的资源，不能单独启动。完整游戏可使用单文件版或完整工程版。
