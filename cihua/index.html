@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>瓷画新生</title><style>body{display:grid;place-items:center;margin:0;min-height:100svh;background:#faf8f1;color:#193f63;text-align:center}h1{font:42px KaiTi,serif;letter-spacing:.2em}p{font:16px/1.8 serif;padding:0 1em}</style></head><body><main><h1>瓷画新生</h1><p id="state">正在展开青花纹样…</p></main><script>
+(async()=>{
+const code=location.hash.slice(1),state=document.querySelector('#state');
+if(!/^[a-zA-Z0-9_-]{43}$/.test(code)){state.textContent='请使用包含 # 后全部字符的完整分享链接。';return}
+try{
+const bytes=Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+const k=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+const resp=await fetch('./plate.bin');if(!resp.ok)throw Error();
+const a=new Uint8Array(await resp.arrayBuffer());
+const doc=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.subarray(0,12)},k,a.subarray(12)));
+document.open();document.write(doc);document.close();
+}catch(e){state.textContent='暂时无法打开，请检查网络和链接是否完整，再刷新重试。'}
+})();
+</script></body></html>
